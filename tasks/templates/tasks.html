@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ tipopagina }}</h1>
+
+<ul>
+    {% for task in tasks %}
+    
+        <a href="{% url 'task_detail' task.id %}">
+          <header class="d-flex justify-content-between"></header>
+      <li>
+        <p>{{ task.datecompleted|date:"M j Y:i" }}</p>
+      </li>
+            {% if task.important %}
+                <strong>{{ task.title }}</strong>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+        </a>
+        <p>{{ task.description }}</p>
+        <p>{{ task.user.username }}</p>
+    
+    {% endfor %}
+</ul>
+
+{% endblock %}
